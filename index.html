@@ -3,1049 +3,1059 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Casa San Lucas | PUB — Quito</title>
+  <title>Íntimo — Restaurante Gourmet · Quito</title>
+  <meta name="description" content="Íntimo, restaurante gourmet en Quito. Una experiencia diseñada para disfrutar sin prisa.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,600;0,700;1,500;1,600&family=Hanken+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+
   <style>
+    /* ── RESET ───────────────────────────────────────────────────────────── */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    img { display:block; max-width:100%; }
 
-    /* ── RESET ── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    /* ── VARIABLES ── */
+    /* ── TOKENS (Google Stitch — Industrial Noir) ────────────────────────── */
     :root {
-      --bg:          #080808;
-      --bg-2:        #0f0f0f;
-      --bg-3:        #161616;
-      --text:        #f0ebe0;
-      --muted:       #888;
-      --gold:        #c9a84c;
-      --gold-light:  #e4c87a;
-      --border:      rgba(201,168,76,.14);
-      --border-h:    rgba(201,168,76,.4);
+      --bg:        #131313;
+      --s-low:     #1b1b1b;
+      --s:         #1f1f1f;
+      --s-high:    #2a2a2a;
+      --s-top:     #353535;
+      --text:      #e2e2e2;
+      --text-d:    rgba(226,226,226,.55);
+      --text-f:    rgba(226,226,226,.28);
+      --brick:     #C04657;
+      --amber:     #FFB347;
+      --outline:   #4c4546;
+      --outline-b: #988e90;
+      --display:   'Bodoni Moda', Georgia, serif;
+      --body:      'Hanken Grotesk', sans-serif;
     }
 
-    /* ── BASE ── */
+    html { scroll-behavior:smooth; font-size:16px; }
+
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-      overflow-x: hidden;
-      line-height: 1.6;
+      background:var(--bg);
+      color:var(--text);
+      font-family:var(--body);
+      font-weight:400;
+      line-height:1.65;
+      overflow-x:hidden;
     }
-    img { display: block; max-width: 100%; }
-    em  { font-style: italic; }
 
-    /* ════════════════════════════════
-       NAVBAR
-    ════════════════════════════════ */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 1000;
-      padding: 1.6rem 4rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: background .5s, backdrop-filter .5s, padding .4s, border-color .5s;
-      border-bottom: 1px solid transparent;
+    /* ── NAVBAR ──────────────────────────────────────────────────────────── */
+    #nav {
+      position:fixed; top:0; left:0; right:0; z-index:200;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:1.5rem 3rem;
+      transition:background .4s, padding .3s, border-color .4s;
+      border-bottom:1px solid transparent;
     }
-    nav.scrolled {
-      background: rgba(8,8,8,.9);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      padding: 1rem 4rem;
-      border-color: var(--border);
+    #nav.scrolled {
+      background:rgba(19,19,19,.97);
+      padding:1rem 3rem;
+      border-bottom-color:var(--outline);
     }
-    .nav-logo img {
-      height: 46px;
-      filter: invert(1);
-      opacity: .9;
+
+    .nav-logo {
+      font-family:var(--display);
+      font-size:1.55rem; font-weight:700; letter-spacing:.3em;
+      text-transform:uppercase; color:var(--text); text-decoration:none;
     }
-    .nav-links {
-      display: flex;
-      gap: 2.5rem;
-      list-style: none;
-    }
+
+    .nav-links { display:flex; gap:2rem; list-style:none; }
     .nav-links a {
-      color: var(--text);
-      text-decoration: none;
-      font-size: .75rem;
-      font-weight: 500;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      opacity: .7;
-      transition: opacity .3s, color .3s;
+      font-size:.65rem; font-weight:700; letter-spacing:.2em;
+      text-transform:uppercase; color:var(--text-d); text-decoration:none;
+      padding-bottom:3px;
+      border-bottom:1px solid transparent;
+      transition:color .25s, border-color .25s;
     }
-    .nav-links a:hover { opacity: 1; color: var(--gold); }
+    .nav-links a:hover { color:var(--amber); border-bottom-color:rgba(255,179,71,.4); }
 
-    /* ════════════════════════════════
-       HERO — VIDEO SCROLL (Apple style)
-    ════════════════════════════════ */
-    #hero { height: 500vh; position: relative; }
+    /* hamburger */
+    .burger {
+      display:none; flex-direction:column; gap:5px;
+      background:none; border:none; cursor:pointer; padding:.5rem; z-index:210;
+    }
+    .burger span {
+      display:block; width:22px; height:1px; background:var(--text);
+      transition:transform .3s, opacity .3s;
+    }
+    .burger.open span:nth-child(1){ transform:translateY(6px) rotate(45deg); }
+    .burger.open span:nth-child(2){ opacity:0; }
+    .burger.open span:nth-child(3){ transform:translateY(-6px) rotate(-45deg); }
 
-    .hero-sticky {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      overflow: hidden;
+    /* mobile overlay */
+    #navLinks.open {
+      display:flex; flex-direction:column;
+      position:fixed; inset:0;
+      background:rgba(19,19,19,.99);
+      justify-content:center; align-items:center; gap:2.5rem;
+      border-left:none;
+    }
+    #navLinks.open a {
+      font-size:1.1rem; letter-spacing:.25em;
+      color:var(--text); border-bottom:none;
+      padding:.4rem 0;
+    }
+    #navLinks.open a:hover { color:var(--amber); }
+
+    /* ── HERO — VIDEO SCROLL ──────────────────────────────────────────────── */
+    #hero-zone { height:380vh; position:relative; }
+
+    #hero-sticky {
+      position:sticky; top:0; height:100vh;
+      overflow:hidden;
+      display:flex; align-items:center; justify-content:center;
+    }
+
+    /* fallback while video loads */
+    #hero-sticky::before {
+      content:''; position:absolute; inset:0; z-index:0;
+      background:url('assets/mesas y pared.jpg') center/cover no-repeat;
     }
 
     #hero-video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+      position:absolute; inset:0;
+      width:100%; height:100%; object-fit:cover;
+      opacity:0; transition:opacity .7s ease; z-index:1;
     }
+    #hero-video.ready { opacity:1; }
 
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
+    .hero-grad {
+      position:absolute; inset:0; z-index:2;
+      background:linear-gradient(
         to bottom,
-        rgba(0,0,0,.35)  0%,
-        rgba(0,0,0,.05) 40%,
-        rgba(0,0,0,.5)  80%,
-        rgba(8,8,8,1)  100%
+        rgba(19,19,19,.3)  0%,
+        rgba(19,19,19,.0)  30%,
+        rgba(19,19,19,.5)  70%,
+        rgba(19,19,19,.95) 100%
       );
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 2rem;
+    }
+    /* amber top glow — "backlighting" */
+    .hero-grad::after {
+      content:''; position:absolute; inset:0;
+      background:radial-gradient(ellipse 80% 30% at 50% 0%, rgba(255,179,71,.08) 0%, transparent 70%);
     }
 
-    .hero-logo {
-      width: 110px;
-      filter: invert(1) drop-shadow(0 0 30px rgba(201,168,76,.35));
-      margin-bottom: 2rem;
-      animation: fadeDown 1.2s ease both;
+    .hero-content {
+      position:relative; z-index:3;
+      text-align:center; padding:0 1.5rem;
+      width:100%;
+    }
+
+    .hero-eyebrow {
+      font-family:var(--body);
+      font-size:.62rem; font-weight:700; letter-spacing:.35em;
+      text-transform:uppercase; color:var(--amber);
+      margin-bottom:1.2rem;
+      opacity:0; transform:translateY(14px);
+      animation:up .8s .5s forwards;
     }
 
     .hero-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(3.5rem, 9vw, 8rem);
-      font-weight: 900;
-      letter-spacing: -.02em;
-      line-height: 1;
-      color: #fff;
-      text-shadow: 0 2px 50px rgba(0,0,0,.5);
-      animation: fadeUp 1.2s ease .25s both;
+      font-family:var(--display);
+      font-size:clamp(4.5rem,14vw,14rem);
+      font-weight:700; letter-spacing:.25em; line-height:.9;
+      text-transform:uppercase; color:var(--text);
+      opacity:0; transform:translateY(20px);
+      animation:up 1s .75s forwards;
     }
-    .hero-title span { color: var(--gold); font-style: italic; }
 
     .hero-sub {
-      font-size: .8rem;
-      letter-spacing: .45em;
-      text-transform: uppercase;
-      color: var(--gold-light);
-      margin-top: 1.4rem;
-      animation: fadeUp 1.2s ease .5s both;
+      font-family:var(--display);
+      font-size:clamp(.9rem,1.6vw,1.25rem);
+      font-weight:500; font-style:italic; color:var(--text-d);
+      margin-top:1.4rem;
+      opacity:0; transform:translateY(12px);
+      animation:up .8s 1s forwards;
     }
 
-    .scroll-hint {
-      position: absolute;
-      bottom: 2.5rem;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: .5rem;
-      color: rgba(255,255,255,.4);
-      font-size: .65rem;
-      letter-spacing: .25em;
-      text-transform: uppercase;
-      animation: fadeUp 1.2s ease .9s both;
+    .hero-scroll {
+      position:absolute; bottom:2.5rem; left:50%;
+      transform:translateX(-50%); z-index:3;
+      display:flex; flex-direction:column; align-items:center; gap:.4rem;
+      opacity:0; animation:up .7s 1.5s forwards;
     }
-    .scroll-line {
-      width: 1px;
-      height: 52px;
-      background: linear-gradient(to bottom, rgba(201,168,76,.8), transparent);
-      animation: pulse 2s ease-in-out infinite;
+    .hero-scroll span {
+      font-family:var(--body);
+      font-size:.55rem; font-weight:700; letter-spacing:.3em;
+      text-transform:uppercase; color:var(--text-d);
+    }
+    .scroll-bar {
+      width:1px; height:38px;
+      background:linear-gradient(to bottom, var(--amber), transparent);
+      animation:pulse 2s ease-in-out infinite;
     }
 
-    /* ════════════════════════════════
-       GOLD BAND
-    ════════════════════════════════ */
-    .band {
-      background: var(--gold);
-      padding: 1.1rem 4rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 2.5rem;
-      flex-wrap: wrap;
+    /* ── STRUCTURAL SECTION WRAPPER ──────────────────────────────────────── */
+    .section-wrap {
+      border-top:1px solid var(--outline);
+      padding:7rem 3rem;
     }
-    .band-item {
-      font-size: .7rem;
-      letter-spacing: .3em;
-      text-transform: uppercase;
-      color: #080808;
-      font-weight: 600;
-      white-space: nowrap;
+    .section-wrap.alt { background:var(--s-low); }
+
+    .sec-label {
+      font-family:var(--body);
+      font-size:.6rem; font-weight:700; letter-spacing:.35em;
+      text-transform:uppercase; color:var(--brick);
+      margin-bottom:1rem;
     }
-    .band-dot {
-      width: 4px; height: 4px;
-      background: rgba(8,8,8,.4);
-      border-radius: 50%;
+    .sec-title {
+      font-family:var(--display);
+      font-size:clamp(2.2rem,5vw,4rem);
+      font-weight:700; line-height:1.05; color:var(--text);
+      margin-bottom:1.8rem;
+    }
+    .sec-line {
+      width:40px; height:1px;
+      background:var(--brick); margin-bottom:2rem;
+    }
+    .sec-text {
+      font-size:.9rem; font-weight:300; line-height:1.85;
+      color:var(--text-d); max-width:600px;
     }
 
-    /* ════════════════════════════════
-       SECTION HELPERS
-    ════════════════════════════════ */
-    .s-label {
-      font-size: .68rem;
-      letter-spacing: .42em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 1rem;
+    /* ── ABOUT ───────────────────────────────────────────────────────────── */
+    #about .about-inner {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:5rem;
+      max-width:1100px; margin:0 auto;
+      align-items:start;
     }
-    .s-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.2rem, 4.5vw, 3.8rem);
-      font-weight: 700;
-      line-height: 1.1;
-      margin-bottom: 1.4rem;
+    .about-quote {
+      font-family:var(--display);
+      font-size:clamp(1.5rem,3vw,2.4rem);
+      font-weight:600; font-style:italic;
+      color:var(--text); line-height:1.25;
     }
-    .s-text {
-      font-size: .95rem;
-      color: var(--muted);
-      line-height: 1.85;
-      max-width: 500px;
+    .about-quote em { color:var(--amber); font-style:normal; }
+    .about-right .sec-text + .sec-text { margin-top:1.2rem; }
+
+    /* ── MENU ────────────────────────────────────────────────────────────── */
+    #menu .menu-inner { max-width:1100px; margin:0 auto; }
+
+    /* tabs */
+    .menu-tabs {
+      display:flex; gap:0;
+      border:1px solid var(--outline);
+      width:fit-content;
+      margin-bottom:4rem;
+    }
+    .tab-btn {
+      background:none; border:none; cursor:pointer;
+      font-family:var(--body);
+      font-size:.62rem; font-weight:700; letter-spacing:.25em;
+      text-transform:uppercase;
+      color:var(--text-d); padding:.85rem 2rem;
+      transition:background .25s, color .25s;
+      border-right:1px solid var(--outline);
+      position:relative;
+    }
+    .tab-btn:last-child { border-right:none; }
+    .tab-btn.active {
+      background:var(--s-high); color:var(--amber);
+    }
+    .tab-btn:not(.active):hover { color:var(--text); background:var(--s); }
+
+    /* tab content */
+    .tab-panel { display:none; }
+    .tab-panel.active { display:block; }
+
+    /* category label */
+    .m-cat {
+      display:flex; align-items:center; gap:1.2rem;
+      margin-bottom:1.5rem; margin-top:3rem;
+    }
+    .m-cat:first-child { margin-top:0; }
+    .m-cat-name {
+      font-family:var(--display);
+      font-size:1.5rem; font-weight:600; font-style:italic;
+      color:var(--text); white-space:nowrap;
+    }
+    .m-cat-rule { flex:1; height:1px; background:var(--outline); }
+
+    /* two-col layout inside a panel */
+    .m-cols {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:0 5rem;
+    }
+    .m-col {}
+
+    /* item */
+    .m-item {
+      display:flex; justify-content:space-between; align-items:baseline;
+      gap:1rem; padding:.85rem 0;
+      border-bottom:1px solid var(--outline);
+    }
+    .m-item:last-child { border-bottom:none; }
+    .m-name {
+      font-family:var(--display);
+      font-size:1rem; font-weight:600; color:var(--text);
+      margin-bottom:.2rem;
+    }
+    .m-desc {
+      font-size:.75rem; font-weight:300;
+      color:var(--text-d); line-height:1.5;
+    }
+    .m-price {
+      font-family:var(--body);
+      font-size:.75rem; font-weight:700;
+      color:var(--amber); white-space:nowrap; flex-shrink:0;
     }
 
-    /* ════════════════════════════════
-       ABOUT
-    ════════════════════════════════ */
-    #about {
-      background: var(--bg-2);
-      padding: 8rem 4rem;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6rem;
-      align-items: center;
-    }
-    .about-img {
-      position: relative;
-      overflow: hidden;
-    }
-    .about-img img {
-      width: 100%;
-      height: 600px;
-      object-fit: cover;
-      transition: transform .9s ease;
-    }
-    .about-img:hover img { transform: scale(1.04); }
-    .about-img::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border: 1px solid var(--border);
-      pointer-events: none;
+    /* wine sub-group */
+    .wine-group { margin-bottom:2.5rem; }
+    .wine-group-name {
+      font-size:.6rem; font-weight:700; letter-spacing:.3em;
+      text-transform:uppercase; color:var(--brick);
+      margin-bottom:.8rem; padding-bottom:.5rem;
+      border-bottom:1px solid var(--brick);
     }
 
-    .features {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: .9rem;
-      margin-top: 2.5rem;
+    /* ── CHEFS ───────────────────────────────────────────────────────────── */
+    #chefs .chefs-grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:1.5rem;
+      max-width:1100px; margin:3rem auto 0;
     }
-    .feat {
-      display: flex;
-      align-items: center;
-      gap: .7rem;
-      font-size: .85rem;
-      color: var(--muted);
+    .chef-card {
+      border:1px solid var(--outline);
+      overflow:hidden;
+      position:relative;
     }
-    .feat-dot {
-      width: 6px; height: 6px;
-      background: var(--gold);
-      border-radius: 50%;
-      flex-shrink: 0;
+    /* amber backlight on hover */
+    .chef-card::after {
+      content:''; position:absolute; inset:0;
+      background:radial-gradient(ellipse 80% 50% at 50% 100%, rgba(255,179,71,.1) 0%, transparent 70%);
+      opacity:0; transition:opacity .4s; pointer-events:none;
+    }
+    .chef-card:hover::after { opacity:1; }
+
+    .chef-img {
+      aspect-ratio:3/4; overflow:hidden;
+    }
+    .chef-img img {
+      width:100%; height:100%; object-fit:cover;
+      filter:grayscale(30%) brightness(.88);
+      transition:transform .6s ease, filter .6s ease;
+    }
+    .chef-card:hover .chef-img img {
+      transform:scale(1.04); filter:grayscale(0%) brightness(1);
+    }
+    .chef-info {
+      padding:1.4rem;
+      border-top:1px solid var(--outline);
+    }
+    .chef-name {
+      font-family:var(--display);
+      font-size:1.4rem; font-weight:600; color:var(--text);
+      margin-bottom:.25rem;
+    }
+    .chef-role {
+      font-size:.58rem; font-weight:700; letter-spacing:.28em;
+      text-transform:uppercase; color:var(--brick);
+      margin-bottom:.7rem;
+    }
+    .chef-bio {
+      font-size:.8rem; font-weight:300;
+      color:var(--text-d); line-height:1.7;
     }
 
-    /* ════════════════════════════════
-       MENU
-    ════════════════════════════════ */
-    #menu {
-      background: var(--bg);
-      padding: 8rem 4rem;
+    /* ── GALLERY ─────────────────────────────────────────────────────────── */
+    #gallery .gallery-grid {
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      grid-auto-rows:260px;
+      gap:4px;
+      max-width:1400px; margin:3rem auto 0;
     }
-    .menu-header { text-align: center; margin-bottom: 4rem; }
+    .g-tall  { grid-row:span 2; }
+    .g-wide  { grid-column:span 2; }
 
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5px;
-      background: var(--border);
-      border: 1px solid var(--border);
+    .g-item { overflow:hidden; cursor:zoom-in; }
+    .g-item img {
+      width:100%; height:100%; object-fit:cover;
+      filter:brightness(.75) saturate(.9);
+      transition:transform .6s ease, filter .6s ease;
     }
-    .menu-card {
-      background: var(--bg);
-      padding: 2.5rem;
-      position: relative;
-      overflow: hidden;
-      transition: background .4s;
-    }
-    .menu-card::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 2px;
-      background: var(--gold);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform .4s ease;
-    }
-    .menu-card:hover { background: var(--bg-3); }
-    .menu-card:hover::after { transform: scaleX(1); }
-
-    .menu-badge {
-      display: inline-block;
-      background: var(--gold);
-      color: #080808;
-      font-size: .58rem;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-      font-weight: 700;
-      padding: .25rem .65rem;
-      margin-bottom: .75rem;
-    }
-    .menu-icon  { font-size: 2rem; margin-bottom: 1.1rem; }
-    .menu-name  { font-family: 'Playfair Display', serif; font-size: 1.35rem; margin-bottom: .65rem; }
-    .menu-desc  { font-size: .84rem; color: var(--muted); line-height: 1.7; }
-    .menu-price { margin-top: 1rem; font-size: .72rem; letter-spacing: .15em; color: var(--gold); font-weight: 500; }
-
-    /* ════════════════════════════════
-       FULL-WIDTH QUOTE IMAGE
-    ════════════════════════════════ */
-    .quote-section {
-      position: relative;
-      height: 65vh;
-      overflow: hidden;
-    }
-    .quote-section img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      filter: brightness(.45);
-      transform: scale(1.03);
-      transition: transform 8s ease;
-    }
-    .quote-section:hover img { transform: scale(1); }
-    .quote-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
-    }
-    .quote-overlay blockquote {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.8rem, 4vw, 3.2rem);
-      font-style: italic;
-      font-weight: 400;
-      max-width: 820px;
-      text-align: center;
-      line-height: 1.35;
-      color: #fff;
-      text-shadow: 0 2px 40px rgba(0,0,0,.5);
+    .g-item:hover img {
+      transform:scale(1.05); filter:brightness(1) saturate(1.05);
     }
 
-    /* ════════════════════════════════
-       GALLERY
-    ════════════════════════════════ */
-    #galeria {
-      background: var(--bg-2);
-      padding: 8rem 4rem;
+    /* ── RESERVAS ────────────────────────────────────────────────────────── */
+    #reservas .res-inner {
+      max-width:900px; margin:0 auto;
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:5rem; align-items:start;
     }
-    .gallery-header { text-align: center; margin-bottom: 3rem; }
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-    .gallery-item { position: relative; overflow: hidden; }
-    .gallery-item img {
-      width: 100%; height: 520px;
-      object-fit: cover;
-      transition: transform .9s ease;
-    }
-    .gallery-item:hover img { transform: scale(1.04); }
-    .gallery-cap {
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      padding: 2rem;
-      background: linear-gradient(to top, rgba(0,0,0,.65), transparent);
-      font-size: .75rem;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,.75);
-    }
+    .res-left .sec-title { font-size:clamp(2.5rem,5vw,4.5rem); }
 
-    /* ════════════════════════════════
-       EVENTOS — PIANO BAR
-    ════════════════════════════════ */
-    #eventos {
-      background: var(--bg);
-      padding: 8rem 4rem;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6rem;
-      align-items: center;
+    .btn-wa {
+      display:inline-flex; align-items:center; gap:.7rem;
+      margin-top:2.5rem; padding:1rem 2.4rem;
+      border:1px solid var(--brick);
+      background:transparent; color:var(--amber);
+      font-family:var(--body);
+      font-size:.62rem; font-weight:700; letter-spacing:.22em;
+      text-transform:uppercase; text-decoration:none;
+      position:relative; overflow:hidden;
+      transition:color .3s;
     }
-    .piano-img img {
-      width: 100%;
-      border-radius: 2px;
-      box-shadow: 0 50px 100px rgba(0,0,0,.7);
+    .btn-wa::before {
+      content:''; position:absolute; inset:0;
+      background:var(--brick);
+      transform:scaleX(0); transform-origin:left;
+      transition:transform .35s ease; z-index:-1;
     }
+    .btn-wa:hover { color:var(--text); }
+    .btn-wa:hover::before { transform:scaleX(1); }
 
-    .ev-badge {
-      display: inline-block;
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      font-size: .62rem;
-      letter-spacing: .35em;
-      text-transform: uppercase;
-      font-weight: 600;
-      padding: .4rem 1rem;
-      margin-bottom: 1.5rem;
+    .res-right {}
+    .res-item {
+      padding:1.5rem 0;
+      border-bottom:1px solid var(--outline);
     }
-    .ev-details { margin-top: 2rem; display: flex; flex-direction: column; gap: .9rem; }
-    .ev-item {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding: 1rem 1.4rem;
-      border: 1px solid var(--border);
-      background: var(--bg-2);
-      transition: border-color .3s;
+    .res-item:first-child { border-top:1px solid var(--outline); }
+    .ri-label {
+      font-size:.58rem; font-weight:700; letter-spacing:.3em;
+      text-transform:uppercase; color:var(--brick); margin-bottom:.4rem;
     }
-    .ev-item:hover { border-color: var(--border-h); }
-    .ev-icon { font-size: 1.2rem; flex-shrink: 0; }
-    .ev-text { font-size: .84rem; color: var(--muted); }
-    .ev-text strong { color: var(--text); display: block; margin-bottom: .1rem; font-weight: 500; }
+    .ri-val {
+      font-family:var(--display);
+      font-size:1.05rem; font-weight:600; color:var(--text);
+      text-decoration:none;
+    }
+    a.ri-val:hover { color:var(--amber); }
 
-    /* ════════════════════════════════
-       INFO — HORARIOS & UBICACIÓN
-    ════════════════════════════════ */
-    #info {
-      background: var(--bg-3);
-      padding: 8rem 4rem;
-    }
-    .info-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6rem;
-      margin-top: 4rem;
-    }
-    .info-block h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.4rem;
-      color: var(--gold);
-      margin-bottom: 1.5rem;
-    }
-    .hours-table { width: 100%; border-collapse: collapse; }
-    .hours-table tr { border-bottom: 1px solid var(--border); }
-    .hours-table td { padding: .85rem 0; font-size: .88rem; color: var(--muted); }
-    .hours-table td:first-child { color: var(--text); font-weight: 500; }
-    .hours-table td:last-child  { text-align: right; color: var(--gold); }
-    .hours-table tr.closed td   { opacity: .35; }
-
-    .address {
-      display: flex; flex-direction: column;
-      gap: .4rem; font-size: .93rem;
-      color: var(--muted); line-height: 1.85;
-    }
-    .address strong { color: var(--text); font-size: 1rem; }
-
-    .map-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-      margin-top: 1.8rem;
-      padding: .8rem 1.6rem;
-      border: 1px solid var(--border);
-      color: var(--gold);
-      font-size: .75rem;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      text-decoration: none;
-      background: transparent;
-      transition: background .3s, color .3s, border-color .3s;
-    }
-    .map-btn:hover {
-      background: var(--gold);
-      color: #080808;
-      border-color: var(--gold);
-    }
-
-    .tags {
-      margin-top: 2.2rem;
-      display: flex; flex-wrap: wrap; gap: .7rem;
-    }
-    .tag {
-      padding: .4rem .95rem;
-      border: 1px solid var(--border);
-      font-size: .72rem;
-      letter-spacing: .1em;
-      color: var(--muted);
-    }
-
-    /* ════════════════════════════════
-       FOOTER
-    ════════════════════════════════ */
+    /* ── FOOTER ──────────────────────────────────────────────────────────── */
     footer {
-      background: #050505;
-      padding: 4rem 4rem 2.5rem;
-      border-top: 1px solid var(--border);
+      background:var(--s-low);
+      border-top:1px solid var(--brick);
+      padding:4rem 3rem 2.5rem;
     }
-    .footer-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 3rem;
-      border-bottom: 1px solid var(--border);
+    .ft-inner {
+      max-width:1100px; margin:0 auto;
+      display:flex; flex-direction:column; align-items:center; gap:2rem;
     }
-    .footer-logo img {
-      height: 68px;
-      filter: invert(1);
-      opacity: .75;
+    .ft-logo {
+      font-family:var(--display);
+      font-size:2.2rem; font-weight:700; letter-spacing:.45em;
+      text-transform:uppercase; color:var(--text);
     }
-    .footer-socials { display: flex; gap: 1.8rem; align-items: center; }
-    .soc-link {
-      display: flex;
-      align-items: center;
-      gap: .6rem;
-      color: var(--muted);
-      text-decoration: none;
-      font-size: .82rem;
-      letter-spacing: .04em;
-      transition: color .3s;
+    .ft-links {
+      display:flex; gap:2.5rem; flex-wrap:wrap;
+      list-style:none; justify-content:center;
     }
-    .soc-link:hover { color: var(--gold); }
-    .soc-link svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .ft-links a {
+      font-size:.6rem; font-weight:700; letter-spacing:.2em;
+      text-transform:uppercase; color:var(--text-d); text-decoration:none;
+      transition:color .25s;
+    }
+    .ft-links a:hover { color:var(--amber); }
 
-    .footer-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 2rem;
-      font-size: .72rem;
-      color: rgba(255,255,255,.18);
-      letter-spacing: .05em;
+    .social-row {
+      display:flex; gap:1px;
+      border:1px solid var(--outline);
     }
+    .soc-btn {
+      width:44px; height:44px;
+      display:flex; align-items:center; justify-content:center;
+      color:var(--text-d); text-decoration:none;
+      border-right:1px solid var(--outline);
+      transition:background .25s, color .25s;
+    }
+    .soc-btn:last-child { border-right:none; }
+    .soc-btn:hover { background:var(--s-high); color:var(--amber); }
 
-    /* ════════════════════════════════
-       ANIMATE ON SCROLL
-    ════════════════════════════════ */
-    .anim {
-      opacity: 0;
-      transform: translateY(38px);
-      transition: opacity .85s ease, transform .85s ease;
-    }
-    .anim.d1 { transition-delay: .12s; }
-    .anim.d2 { transition-delay: .24s; }
-    .anim.d3 { transition-delay: .36s; }
-    .anim.d4 { transition-delay: .48s; }
-    .anim.d5 { transition-delay: .60s; }
-    .anim.d6 { transition-delay: .72s; }
-    .anim.on  { opacity: 1; transform: translateY(0); }
-
-    /* ════════════════════════════════
-       KEYFRAMES
-    ════════════════════════════════ */
-    @keyframes fadeDown {
-      from { opacity: 0; transform: translateY(-28px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(28px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes pulse {
-      0%,100% { opacity: 1; }
-      50%      { opacity: .25; }
+    .ft-copy {
+      font-size:.6rem; font-weight:300; letter-spacing:.12em;
+      color:var(--text-f); text-align:center;
     }
 
-    /* ════════════════════════════════
-       HAMBURGER
-    ════════════════════════════════ */
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 4px;
-      z-index: 1100;
+    /* ── REVEAL ──────────────────────────────────────────────────────────── */
+    .reveal {
+      opacity:0; transform:translateY(30px);
+      transition:opacity .75s ease, transform .75s ease;
     }
-    .hamburger span {
-      display: block;
-      width: 24px;
-      height: 1.5px;
-      background: var(--text);
-      transition: all .3s ease;
-    }
-    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-    .hamburger.open span:nth-child(2) { opacity: 0; }
-    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .reveal.in { opacity:1; transform:none; }
 
-    /* ════════════════════════════════
-       RESPONSIVE — MÓVIL
-    ════════════════════════════════ */
-    @media (max-width: 768px) {
+    /* ── KEYFRAMES ───────────────────────────────────────────────────────── */
+    @keyframes up    { to { opacity:1; transform:translateY(0); } }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.25} }
 
-      /* Navbar */
-      nav { padding: 1.2rem 1.5rem; }
-      nav.scrolled { padding: .9rem 1.5rem; }
-      .hamburger { display: flex; }
-      .nav-links {
-        display: none;
-        position: fixed;
-        inset: 0;
-        background: rgba(8,8,8,.97);
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 2.5rem;
-        z-index: 1050;
-      }
-      .nav-links.open { display: flex; }
-      .nav-links a { font-size: 1.1rem; letter-spacing: .2em; }
+    /* ══════════════════════════════════════════════════════════════════════
+       RESPONSIVE — TABLET  ≤ 960px
+    ══════════════════════════════════════════════════════════════════════ */
+    @media (max-width:960px) {
+      /* nav */
+      #nav, #nav.scrolled { padding:1.2rem 1.5rem; }
+      .nav-links { display:none; }
+      .burger { display:flex; }
 
-      /* Hero — móvil: 100vh, sin scroll control */
-      #hero { height: 100vh; }
-      .hero-logo { width: 80px; margin-bottom: 1.4rem; }
-      .hero-sub { font-size: .65rem; letter-spacing: .25em; }
-      .scroll-hint { display: none; }
+      /* sections */
+      .section-wrap { padding:5rem 1.5rem; }
 
-      /* Band */
-      .band { padding: 1rem 1.5rem; gap: 1rem; flex-wrap: wrap; justify-content: center; }
-      .band-dot { display: none; }
-
-      /* Secciones — padding general */
-      #about, #menu, #galeria, #eventos, #info {
-        padding: 4rem 1.5rem;
+      /* about */
+      #about .about-inner {
+        grid-template-columns:1fr;
+        gap:2.5rem;
       }
 
-      /* About — 1 columna */
-      #about {
-        grid-template-columns: 1fr;
-        gap: 2.5rem;
-      }
-      .about-img img { height: 300px; }
-      .features { grid-template-columns: 1fr; }
+      /* menu cols */
+      .m-cols { grid-template-columns:1fr; gap:0; }
 
-      /* Menú — 1 columna */
-      .menu-grid { grid-template-columns: 1fr; }
-
-      /* Quote */
-      .quote-section { height: 50vh; }
-      .quote-overlay blockquote { font-size: clamp(1.3rem, 5vw, 2rem); }
-
-      /* Galería — 1 columna */
-      .gallery-grid { grid-template-columns: 1fr; }
-      .gallery-item img { height: 260px; }
-
-      /* Eventos — 1 columna */
-      #eventos {
-        grid-template-columns: 1fr;
-        gap: 3rem;
+      /* chefs */
+      #chefs .chefs-grid {
+        grid-template-columns:repeat(2,1fr);
+        gap:1rem;
       }
 
-      /* Info — 1 columna */
-      .info-grid {
-        grid-template-columns: 1fr;
-        gap: 3rem;
-        margin-top: 2.5rem;
+      /* gallery */
+      #gallery .gallery-grid {
+        grid-template-columns:repeat(2,1fr);
+        grid-auto-rows:200px;
+      }
+      .g-wide { grid-column:span 1; }
+
+      /* reservas */
+      #reservas .res-inner {
+        grid-template-columns:1fr;
+        gap:3rem;
       }
 
-      /* Footer */
-      footer { padding: 3rem 1.5rem 2rem; }
-      .footer-top {
-        flex-direction: column;
-        gap: 2rem;
-        text-align: center;
-      }
-      .footer-socials { flex-direction: column; gap: 1rem; }
-      .footer-bottom {
-        flex-direction: column;
-        gap: .5rem;
-        text-align: center;
-      }
+      /* footer */
+      footer { padding:3rem 1.5rem 2rem; }
     }
 
-    @media (max-width: 480px) {
-      .hero-title { font-size: clamp(2.8rem, 14vw, 4.5rem); }
-      .s-title    { font-size: clamp(1.8rem, 7vw, 2.5rem); }
-    }
+    /* ══════════════════════════════════════════════════════════════════════
+       RESPONSIVE — MOBILE  ≤ 540px
+    ══════════════════════════════════════════════════════════════════════ */
+    @media (max-width:540px) {
+      .hero-title { letter-spacing:.12em; }
 
+      .section-wrap { padding:4rem 1.2rem; }
+
+      /* about */
+      .about-quote { font-size:1.5rem; }
+
+      /* menu tabs — full width */
+      .menu-tabs { width:100%; }
+      .tab-btn { flex:1; text-align:center; padding:.85rem .5rem; font-size:.55rem; }
+
+      /* chefs — single col */
+      #chefs .chefs-grid { grid-template-columns:1fr; }
+
+      /* gallery — 2 cols, smaller rows */
+      #gallery .gallery-grid {
+        grid-template-columns:repeat(2,1fr);
+        grid-auto-rows:150px;
+      }
+      .g-tall { grid-row:span 2; }
+
+      /* button full width */
+      .btn-wa { width:100%; justify-content:center; }
+
+      /* footer links */
+      .ft-links { gap:1.2rem; }
+
+      .ft-logo { font-size:1.8rem; letter-spacing:.3em; }
+    }
   </style>
 </head>
 <body>
 
-  <!-- ══════════════════════════════
-       NAVBAR
-  ══════════════════════════════ -->
-  <nav id="nav">
-    <a href="#" class="nav-logo">
-      <img src="assets/Logo%20Casa%20San%20Lucas.jpg" alt="Casa San Lucas">
-    </a>
-    <ul class="nav-links" id="nav-links">
-      <li><a href="#about"    onclick="closeMenu()">El Pub</a></li>
-      <li><a href="#menu"     onclick="closeMenu()">Carta</a></li>
-      <li><a href="#eventos"  onclick="closeMenu()">Eventos</a></li>
-      <li><a href="#galeria"  onclick="closeMenu()">Galería</a></li>
-      <li><a href="#info"     onclick="closeMenu()">Ubicación</a></li>
+<!-- ── NAVBAR ─────────────────────────────────────────────────────────────── -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Íntimo</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about"   onclick="closeNav()">Nosotros</a></li>
+    <li><a href="#menu"    onclick="closeNav()">Carta</a></li>
+    <li><a href="#chefs"   onclick="closeNav()">Chefs</a></li>
+    <li><a href="#gallery" onclick="closeNav()">Galería</a></li>
+    <li><a href="#reservas" onclick="closeNav()">Reservas</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="Menú" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ── HERO — VIDEO SCROLL ────────────────────────────────────────────────── -->
+<section id="hero-zone">
+  <div id="hero-sticky">
+    <video id="hero-video" src="assets/Video header.mp4" muted playsinline preload="auto"></video>
+    <div class="hero-grad"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Restaurante Gourmet · Quito, Ecuador</p>
+      <h1 class="hero-title">Íntimo</h1>
+      <p class="hero-sub">Una experiencia que invita a quedarse</p>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-bar"></div>
+      <span>Scroll</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── FILOSOFÍA ──────────────────────────────────────────────────────────── -->
+<section id="about" class="section-wrap">
+  <div class="about-inner">
+    <div class="about-left reveal">
+      <p class="about-quote">
+        Diseñado para disfrutar<br>
+        <em>sin prisa.</em>
+      </p>
+    </div>
+    <div class="about-right">
+      <p class="sec-label reveal">Nuestra filosofía</p>
+      <div class="sec-line reveal"></div>
+      <p class="sec-text reveal">
+        Íntimo es un restaurante concebido para que cada detalle —el entorno, la atención y los sabores— invite a conectar y compartir con calma. Desde la barra te acompañamos en cada paso, explicando platos, ingredientes y técnicas mientras observas cada elaboración de cerca.
+      </p>
+      <p class="sec-text reveal" style="margin-top:1.2rem;">
+        Contamos con una sala privada para hasta 20 personas, diseñada para reuniones, celebraciones o encuentros íntimos, manteniendo siempre un ambiente cálido y discreto.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── CARTA / MENÚ ───────────────────────────────────────────────────────── -->
+<section id="menu" class="section-wrap alt">
+  <div class="menu-inner">
+    <div class="reveal">
+      <p class="sec-label">Lo que ofrecemos</p>
+      <h2 class="sec-title">La Carta</h2>
+      <div class="sec-line"></div>
+    </div>
+
+    <!-- TABS -->
+    <div class="menu-tabs reveal">
+      <button class="tab-btn active" onclick="switchTab('cocina')">Cocina</button>
+      <button class="tab-btn"        onclick="switchTab('bebidas')">Bebidas</button>
+    </div>
+
+    <!-- PANEL: COCINA -->
+    <div id="tab-cocina" class="tab-panel active">
+      <div class="m-cols">
+
+        <!-- ENTRANTES -->
+        <div class="m-col reveal">
+          <div class="m-cat">
+            <span class="m-cat-name">Entrantes</span>
+            <div class="m-cat-rule"></div>
+          </div>
+          <div class="m-item">
+            <div>
+              <p class="m-name">Pulpo Tempura</p>
+              <p class="m-desc">Pulpo en tempura fina, demi-glace de manzana, puré de papa trufada y hojas frescas sazonadas.</p>
+            </div>
+          </div>
+          <div class="m-item">
+            <div>
+              <p class="m-name">Alitas Rellenas</p>
+              <p class="m-desc">2 alitas rellenas de camarón, katsuobushi, aceite de cabeza de camarón, crema de coliflor caramelizada, pepinillo encurtido.</p>
+            </div>
+          </div>
+          <div class="m-item">
+            <div>
+              <p class="m-name">Tomate y Burrata</p>
+              <p class="m-desc">Tomate relleno de burrata, pesto, clarificación de tomate sazonado, biruta de queso maduro.</p>
+            </div>
+          </div>
+          <div class="m-item">
+            <div>
+              <p class="m-name">Omelette de Camarón</p>
+              <p class="m-desc">Omelette de camarón, camarón crujiente, demi-glace de carne, ensalada fresca.</p>
+            </div>
+          </div>
+          <div class="m-item">
+            <div>
+              <p class="m-name">Tartar de Atún</p>
+              <p class="m-desc">Tartar de atún rojo y mango picante, brioche dorado en mantequilla, crema de orito amelcochado, yema curada, cremoso de aguacate.</p>
+            </div>
+          </div>
+          <div class="m-item">
+            <div>
+              <p class="m-name">Tiradito de Pesca Blanca</p>
+              <p class="m-desc">Pesca blanca, crema agria sazonada, manzana verde y pepinillo.</p>
+            </div>
+          </div>
+          <div class="m-item">
+            <div>
+              <p class="m-name">Manita de Cerdo</p>
+              <p class="m-desc">Manita de cerdo glaseada con salsa de cebolla y texturas de cebolla puerro.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRINCIPALES + POSTRES -->
+        <div class="m-col reveal">
+          <div class="m-cat">
+            <span class="m-cat-name">Principales</span>
+            <div class="m-cat-rule"></div>
+          </div>
+          <div class="m-item">
+            <div>
+              <p class="m-name">Langostinos y Papas</p>
+              <p class="m-desc">Langostinos y su salsa, papas a la francesa, huevo frito y jamón serrano.</p>
+            </div>
+          </div>
+          <div class="m-item">
+            <div>
+              <p class="m-name">Ojo de Bife</p>
+              <p class="m-desc">380 gr · 35 días de maduración, salsa jus, pilpil de pimientos asados.</p>
+            </div>
+          </div>
+          <div class="m-item">
+            <div>
+              <p class="m-name">Mil Hoja</p>
+              <p class="m-desc">Mil hoja de lomo y tocino, colita de langosta, demi-glace de carne y texturas de papa.</p>
+            </div>
+          </div>
+          <div class="m-item">
+            <div>
+              <p class="m-name">Panceta Crocante</p>
+              <p class="m-desc">Panceta crocante, espuma de zanahoria blanca, zanahorias encurtidas y salteadas.</p>
+            </div>
+          </div>
+          <div class="m-item">
+            <div>
+              <p class="m-name">Osobuco</p>
+              <p class="m-desc">Osobuco de res bañado en su propia salsa, puré marmoleado de papa y camote, camote crujiente.</p>
+            </div>
+          </div>
+          <div class="m-item">
+            <div>
+              <p class="m-name">Pollito a la Parrilla</p>
+              <p class="m-desc">Medio pollo a la parrilla, salsa de almejas, hojas de temporada y pan de masa madre.</p>
+            </div>
+          </div>
+
+          <div class="m-cat" style="margin-top:2.5rem;">
+            <span class="m-cat-name">Postres</span>
+            <div class="m-cat-rule"></div>
+          </div>
+          <div class="m-item">
+            <div>
+              <p class="m-name">Tarta Vasca</p>
+              <p class="m-desc">Tarta vasca a la minuta con jalea de fresa y helado de frutos andinos.</p>
+            </div>
+          </div>
+          <div class="m-item">
+            <div>
+              <p class="m-name">Choco Banana</p>
+              <p class="m-desc">Tartaleta de chocolate con crème brûlée de banano, sorbete de banana y crumble de nibs de cacao.</p>
+            </div>
+          </div>
+          <div class="m-item">
+            <div>
+              <p class="m-name">Pavlova Cítrica</p>
+              <p class="m-desc">Merengue crocante con crema de mandarina, crema batida, sorbete cítrico y supremas de frutos cítricos.</p>
+            </div>
+          </div>
+          <div class="m-item">
+            <div>
+              <p class="m-name">Pera Pochada</p>
+              <p class="m-desc">Pera pochada rellena de mousse de vino espumante, crema inglesa especiada, feuilletine, helado de nuez y merengue.</p>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /m-cols -->
+    </div><!-- /tab-cocina -->
+
+    <!-- PANEL: BEBIDAS -->
+    <div id="tab-bebidas" class="tab-panel">
+      <div class="m-cols">
+
+        <!-- MÓCTELES + CÓCTELES -->
+        <div class="m-col reveal">
+          <div class="m-cat">
+            <span class="m-cat-name">Mócteles</span>
+            <div class="m-cat-rule"></div>
+          </div>
+          <div class="m-item"><div><p class="m-name">Coral Blanco</p><p class="m-desc">Clarificación de leche de coco, piña y apio.</p></div></div>
+          <div class="m-item"><div><p class="m-name">Sisa</p><p class="m-desc">Cordial de manzana emilia, agua de rosas y naranja.</p></div></div>
+          <div class="m-item"><div><p class="m-name">Sendas</p><p class="m-desc">Cordial de mora, sandía y plantas aromáticas.</p></div></div>
+          <div class="m-item"><div><p class="m-name">Reminiscencias</p><p class="m-desc">Cordial / clarificación de leche de almendras, maracuyá y menta.</p></div></div>
+          <div class="m-item"><div><p class="m-name">Frame Nº 7</p><p class="m-desc">Clarificación de mango, chile morita y leche de vaca.</p></div></div>
+
+          <div class="m-cat" style="margin-top:2.5rem;">
+            <span class="m-cat-name">Cócteles</span>
+            <div class="m-cat-rule"></div>
+          </div>
+          <div class="m-item"><div><p class="m-name">Coral Blanco — Pisco</p><p class="m-desc">Clarificación de leche de coco, piña y apio.</p></div></div>
+          <div class="m-item"><div><p class="m-name">Sisa — Ron Blanco</p><p class="m-desc">Cordial de manzana emilia, agua de rosas y naranja.</p></div></div>
+          <div class="m-item"><div><p class="m-name">Sendas — Whisky</p><p class="m-desc">Cordial de mora, sandía y plantas aromáticas.</p></div></div>
+          <div class="m-item"><div><p class="m-name">Reminiscencias — Gin</p><p class="m-desc">Cordial / clarificación de leche de almendras, maracuyá y menta.</p></div></div>
+          <div class="m-item"><div><p class="m-name">Frame Nº 7 — Ron Dorado</p><p class="m-desc">Clarificación de mango, chile morita y leche de vaca.</p></div></div>
+        </div>
+
+        <!-- VINOS + SOFT -->
+        <div class="m-col reveal">
+          <div class="m-cat">
+            <span class="m-cat-name">Vinos</span>
+            <div class="m-cat-rule"></div>
+          </div>
+
+          <div class="wine-group">
+            <p class="wine-group-name">Blanco</p>
+            <div class="m-item"><div><p class="m-name">Beronia</p><p class="m-desc">Verdejo · España</p></div></div>
+            <div class="m-item"><div><p class="m-name">Adobe</p><p class="m-desc">Sauvignon Blanc · Chile</p></div></div>
+            <div class="m-item"><div><p class="m-name">Le Rime</p><p class="m-desc">Pinot Grigio · Italia</p></div></div>
+            <div class="m-item"><div><p class="m-name">El Enemigo</p><p class="m-desc">Chardonnay · Argentina</p></div></div>
+            <div class="m-item"><div><p class="m-name">Muga</p><p class="m-desc">Rioja Blanco · España</p></div></div>
+          </div>
+
+          <div class="wine-group">
+            <p class="wine-group-name">Tinto</p>
+            <div class="m-item"><div><p class="m-name">El Enemigo</p><p class="m-desc">Cabernet Franc · Argentina</p></div></div>
+            <div class="m-item"><div><p class="m-name">Carmelo Rodero</p><p class="m-desc">Tempranillo 9 meses · España</p></div></div>
+          </div>
+
+          <div class="wine-group">
+            <p class="wine-group-name">Rosado</p>
+            <div class="m-item"><div><p class="m-name">Calvet Rosé d'Anjou</p><p class="m-desc">Cabernet Franc, Grolleau, Gamay</p></div></div>
+            <div class="m-item"><div><p class="m-name">Emilia Nieto Senetiner</p><p class="m-desc">Malbec Rosé</p></div></div>
+          </div>
+
+          <div class="m-cat" style="margin-top:1rem;">
+            <span class="m-cat-name">Soft</span>
+            <div class="m-cat-rule"></div>
+          </div>
+          <div class="m-item"><div><p class="m-name">Agua Sin Gas</p><p class="m-desc">Pure Water</p></div></div>
+          <div class="m-item"><div><p class="m-name">Agua Con Gas</p><p class="m-desc">Güitig</p></div></div>
+          <div class="m-item"><div><p class="m-name">Gaseosas</p><p class="m-desc">Consulta disponibilidad</p></div></div>
+        </div>
+
+      </div><!-- /m-cols -->
+    </div><!-- /tab-bebidas -->
+
+  </div><!-- /menu-inner -->
+</section>
+
+<!-- ── CHEFS ───────────────────────────────────────────────────────────────── -->
+<section id="chefs" class="section-wrap">
+  <p class="sec-label reveal">Quiénes somos</p>
+  <h2 class="sec-title reveal">Nuestros Chefs</h2>
+  <div class="sec-line reveal"></div>
+  <!-- ⚠️ Actualiza los nombres y bios reales cuando los tengas -->
+  <div class="chefs-grid">
+    <div class="chef-card reveal">
+      <div class="chef-img">
+        <img src="assets/chef principal.jpg" alt="Chef Ejecutivo">
+      </div>
+      <div class="chef-info">
+        <h3 class="chef-name">Chef Ejecutivo</h3>
+        <p class="chef-role">Cocina Principal</p>
+        <p class="chef-bio">Lidera cada servicio con precisión y pasión, convirtiendo ingredientes locales en experiencias que se quedan en la memoria.</p>
+      </div>
+    </div>
+    <div class="chef-card reveal">
+      <div class="chef-img">
+        <img src="assets/segundo chef.jpg" alt="Sous Chef">
+      </div>
+      <div class="chef-info">
+        <h3 class="chef-name">Sous Chef</h3>
+        <p class="chef-role">Chef de Cocina</p>
+        <p class="chef-bio">La mano derecha de la cocina. Técnica y sensibilidad artesanal que aseguran la excelencia en cada elaboración.</p>
+      </div>
+    </div>
+    <div class="chef-card reveal">
+      <div class="chef-img">
+        <img src="assets/chefs.jpg" alt="El Equipo">
+      </div>
+      <div class="chef-info">
+        <h3 class="chef-name">El Equipo</h3>
+        <p class="chef-role">Cocina &amp; Sala</p>
+        <p class="chef-bio">En Íntimo, el servicio es tan importante como el plato. Un equipo comprometido con la hospitalidad genuina.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GALERÍA ────────────────────────────────────────────────────────────── -->
+<section id="gallery" class="section-wrap alt">
+  <p class="sec-label reveal">Una experiencia visual</p>
+  <h2 class="sec-title reveal">Galería</h2>
+  <div class="sec-line reveal"></div>
+  <div class="gallery-grid">
+    <div class="g-item g-tall reveal">
+      <img src="assets/Comida/616376453_17856758808598413_8209373047352131043_n.jpg" alt="Plato Íntimo">
+    </div>
+    <div class="g-item reveal">
+      <img src="assets/Comida/620455855_17857735395598413_960194649717492187_n.jpg" alt="Plato Íntimo">
+    </div>
+    <div class="g-item reveal">
+      <img src="assets/mesas y pared.jpg" alt="Sala Íntimo">
+    </div>
+    <div class="g-item g-tall reveal">
+      <img src="assets/Mesa decorada.jpg" alt="Mesa decorada">
+    </div>
+    <div class="g-item reveal">
+      <img src="assets/Comida/625256403_17858871573598413_3972630455766434277_n.jpg" alt="Plato Íntimo">
+    </div>
+    <div class="g-item reveal">
+      <img src="assets/Comida/656290217_17867920641598413_596864014431040228_n.jpg" alt="Plato Íntimo">
+    </div>
+    <div class="g-item g-wide reveal">
+      <img src="assets/foto de vajilla.jpg" alt="Vajilla Íntimo">
+    </div>
+    <div class="g-item reveal">
+      <img src="assets/Comida/684169042_17875040700598413_8816667770662582419_n.jpg" alt="Plato Íntimo">
+    </div>
+    <div class="g-item reveal">
+      <img src="assets/Comida/684225295_17874104007598413_7091465042070551786_n.jpg" alt="Plato Íntimo">
+    </div>
+    <div class="g-item g-wide reveal">
+      <img src="assets/Cocina algo distorcionada.jpg" alt="Cocina Íntimo">
+    </div>
+    <div class="g-item reveal">
+      <img src="assets/Comida/698557924_17876323869598413_884733568367379812_n.jpg" alt="Plato Íntimo">
+    </div>
+    <div class="g-item reveal">
+      <img src="assets/Comida/700235968_17877027237598413_2493869934418975800_n.jpg" alt="Plato Íntimo">
+    </div>
+  </div>
+</section>
+
+<!-- ── RESERVAS ───────────────────────────────────────────────────────────── -->
+<section id="reservas" class="section-wrap">
+  <div class="res-inner">
+    <div class="res-left">
+      <p class="sec-label reveal">Haz tu reserva</p>
+      <h2 class="sec-title reveal">Una mesa<br>para ti.</h2>
+      <div class="sec-line reveal"></div>
+      <p class="sec-text reveal">Reserva tu experiencia directamente por WhatsApp. Nuestro equipo estará encantado de preparar todo para que tu visita sea perfecta.</p>
+      <div class="reveal">
+        <a href="https://api.whatsapp.com/send/?phone=593999973407&text&type=phone_number&app_absent=0&utm_source=ig"
+           target="_blank" rel="noopener" class="btn-wa">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          Reservar por WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="res-right reveal">
+      <div class="res-item">
+        <p class="ri-label">Ubicación</p>
+        <a href="https://maps.app.goo.gl/4LkBok2wYLRM1eqw7" target="_blank" rel="noopener" class="ri-val">
+          Quito, Ecuador →
+        </a>
+      </div>
+      <div class="res-item">
+        <p class="ri-label">Instagram</p>
+        <a href="https://www.instagram.com/intimo.restaurante/?hl=es" target="_blank" rel="noopener" class="ri-val">
+          @intimo.restaurante →
+        </a>
+      </div>
+      <div class="res-item">
+        <p class="ri-label">Sala privada</p>
+        <p class="ri-val">Hasta 20 personas</p>
+      </div>
+      <div class="res-item">
+        <p class="ri-label">Reservas</p>
+        <p class="ri-val">Vía WhatsApp</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────────────────── -->
+<footer>
+  <div class="ft-inner">
+    <p class="ft-logo">Íntimo</p>
+    <ul class="ft-links">
+      <li><a href="#about">Nosotros</a></li>
+      <li><a href="#menu">Carta</a></li>
+      <li><a href="#chefs">Chefs</a></li>
+      <li><a href="#gallery">Galería</a></li>
+      <li><a href="#reservas">Reservas</a></li>
     </ul>
-    <button class="hamburger" id="hamburger" aria-label="Menú">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-
-
-  <!-- ══════════════════════════════
-       HERO — VIDEO SCROLL
-  ══════════════════════════════ -->
-  <section id="hero">
-    <div class="hero-sticky">
-      <video id="hero-video"
-             src="assets/Video%20Casa%20San%20Lucas.mp4"
-             preload="auto"
-             muted
-             playsinline
-             webkit-playsinline>
-      </video>
-      <div class="hero-overlay">
-        <img class="hero-logo" src="assets/Logo%20Casa%20San%20Lucas.jpg" alt="Logo Casa San Lucas">
-        <h1 class="hero-title">Casa <span>San Lucas</span></h1>
-        <p class="hero-sub">Pub &nbsp;·&nbsp; Coctelería &nbsp;·&nbsp; Música en Vivo &nbsp;·&nbsp; Quito</p>
-        <div class="scroll-hint">
-          <span>Scroll</span>
-          <div class="scroll-line"></div>
-        </div>
-      </div>
+    <div class="social-row">
+      <a href="https://www.instagram.com/intimo.restaurante/?hl=es"
+         target="_blank" rel="noopener" class="soc-btn" aria-label="Instagram">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/>
+        </svg>
+      </a>
+      <a href="https://api.whatsapp.com/send/?phone=593999973407&text&type=phone_number&app_absent=0&utm_source=ig"
+         target="_blank" rel="noopener" class="soc-btn" aria-label="WhatsApp">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+      </a>
+      <a href="https://maps.app.goo.gl/4LkBok2wYLRM1eqw7"
+         target="_blank" rel="noopener" class="soc-btn" aria-label="Google Maps">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+      </a>
     </div>
-  </section>
-
-
-  <!-- ══════════════════════════════
-       GOLD BAND
-  ══════════════════════════════ -->
-  <div class="band">
-    <span class="band-item">Martes a Sábado</span>
-    <span class="band-dot"></span>
-    <span class="band-item">Desde las 16:30h</span>
-    <span class="band-dot"></span>
-    <span class="band-item">Piano Bar · todos los miércoles</span>
-    <span class="band-dot"></span>
-    <span class="band-item">Hiedras Plaza · Quito</span>
-    <span class="band-dot"></span>
-    <span class="band-item">Entrada libre</span>
+    <p class="ft-copy">© 2025 Íntimo Restaurante · Quito, Ecuador · Todos los derechos reservados</p>
   </div>
+</footer>
 
+<!-- ── SCRIPTS ─────────────────────────────────────────────────────────────── -->
+<script>
+  /* 1 — VIDEO SCROLL */
+  const video    = document.getElementById('hero-video');
+  const heroZone = document.getElementById('hero-zone');
+  video.addEventListener('canplay', () => video.classList.add('ready'));
+  video.load();
+  function updateVideo() {
+    const top    = heroZone.getBoundingClientRect().top;
+    const zoneH  = heroZone.offsetHeight - window.innerHeight;
+    const scrolled = -top;
+    if (scrolled < 0 || scrolled > zoneH || !video.duration) return;
+    video.currentTime = (scrolled / zoneH) * video.duration;
+  }
+  window.addEventListener('scroll', updateVideo, { passive:true });
 
-  <!-- ══════════════════════════════
-       ABOUT
-  ══════════════════════════════ -->
-  <section id="about">
-    <div class="about-img anim">
-      <img src="assets/Foto%20extra%202.jpg" alt="Barra de Casa San Lucas">
-    </div>
-    <div>
-      <p class="s-label anim d1">Nuestro espacio</p>
-      <h2 class="s-title anim d2">Un pub con<br><em>carácter propio</em></h2>
-      <p class="s-text anim d3">
-        Casa San Lucas es el referente en Hiedras Plaza, Quito. Un espacio donde la coctelería de autor,
-        la cerveza artesanal y los platos a la parrilla se fusionan con música en vivo y una atmósfera
-        que invita a quedarse.
-      </p>
-      <p class="s-text anim d4" style="margin-top:1rem;">
-        Desde cortes de carne al grill hasta los cócteles más refrescantes — cada visita está pensada
-        para disfrutar en buena compañía.
-      </p>
-      <div class="features anim d5">
-        <div class="feat"><span class="feat-dot"></span>Coctelería de autor</div>
-        <div class="feat"><span class="feat-dot"></span>Cerveza artesanal</div>
-        <div class="feat"><span class="feat-dot"></span>Parrilla &amp; cocina</div>
-        <div class="feat"><span class="feat-dot"></span>Música en vivo</div>
-        <div class="feat"><span class="feat-dot"></span>Mesa de billar</div>
-        <div class="feat"><span class="feat-dot"></span>Parqueadero privado</div>
-      </div>
-    </div>
-  </section>
+  /* 2 — NAVBAR */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 80);
+  }, { passive:true });
 
+  /* 3 — HAMBURGER */
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('open');
+    document.getElementById('burger').classList.toggle('open');
+  }
+  function closeNav() {
+    document.getElementById('navLinks').classList.remove('open');
+    document.getElementById('burger').classList.remove('open');
+  }
 
-  <!-- ══════════════════════════════
-       MENU
-  ══════════════════════════════ -->
-  <section id="menu">
-    <div class="menu-header">
-      <p class="s-label anim">Nuestra oferta</p>
-      <h2 class="s-title anim d1">La Carta</h2>
-    </div>
-    <div class="menu-grid">
+  /* 4 — MENU TABS */
+  function switchTab(id) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
 
-      <div class="menu-card anim">
-        <div class="menu-icon">🥩</div>
-        <h3 class="menu-name">Parrilla</h3>
-        <p class="menu-desc">Cortes de carne al grill seleccionados, cocinados a tu punto exacto. El sabor más auténtico de la casa.</p>
-        <p class="menu-price">desde $6.50</p>
-      </div>
-
-      <div class="menu-card anim d1">
-        <div class="menu-badge">Popular</div>
-        <div class="menu-icon">🍗</div>
-        <h3 class="menu-name">Alitas</h3>
-        <p class="menu-desc">En tres formatos: 6, 12 o 20 unidades. La opción perfecta para compartir con los amigos.</p>
-        <p class="menu-price">6 / 12 / 20 unidades</p>
-      </div>
-
-      <div class="menu-card anim d2">
-        <div class="menu-icon">🍔</div>
-        <h3 class="menu-name">Hamburguesas</h3>
-        <p class="menu-desc">Clásicas y especiales, con ingredientes frescos. También nachos y papas para picar en la mesa.</p>
-        <p class="menu-price">desde $7.00</p>
-      </div>
-
-      <div class="menu-card anim d3">
-        <div class="menu-badge">Recomendado</div>
-        <div class="menu-icon">🍹</div>
-        <h3 class="menu-name">Cócteles</h3>
-        <p class="menu-desc">Nuestra barra es la estrella. Clásicos y de autor preparados al momento por nuestros bartenders.</p>
-        <p class="menu-price">selección del bar</p>
-      </div>
-
-      <div class="menu-card anim d4">
-        <div class="menu-icon">🍺</div>
-        <h3 class="menu-name">Cervezas</h3>
-        <p class="menu-desc">Artesanales e industriales en grifo. Micheladas para los que buscan algo con más personalidad.</p>
-        <p class="menu-price">desde $2.25</p>
-      </div>
-
-      <div class="menu-card anim d5">
-        <div class="menu-icon">🥃</div>
-        <h3 class="menu-name">Whisky &amp; Botellas</h3>
-        <p class="menu-desc">Selección de whiskies nacionales e importados. Servicio de botella para grupos y celebraciones.</p>
-        <p class="menu-price">hasta $120 botella premium</p>
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- ══════════════════════════════
-       QUOTE FULL IMAGE
-  ══════════════════════════════ -->
-  <div class="quote-section">
-    <img src="assets/Foto%20extra%201.jpg" alt="Interior Casa San Lucas">
-    <div class="quote-overlay">
-      <blockquote>
-        "Buena música, buena compañía,<br>buena copa."
-      </blockquote>
-    </div>
-  </div>
-
-
-  <!-- ══════════════════════════════
-       GALLERY
-  ══════════════════════════════ -->
-  <section id="galeria">
-    <div class="gallery-header">
-      <p class="s-label anim">Nuestro espacio</p>
-      <h2 class="s-title anim d1">Galería</h2>
-    </div>
-    <div class="gallery-grid">
-      <div class="gallery-item anim d2">
-        <img src="assets/Foto%20extra%201.jpg" alt="Salón con mesa de billar">
-        <div class="gallery-cap">Salón principal</div>
-      </div>
-      <div class="gallery-item anim d3">
-        <img src="assets/Foto%20extra%202.jpg" alt="Barra con grifos de cerveza">
-        <div class="gallery-cap">La barra</div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ══════════════════════════════
-       EVENTOS — PIANO BAR
-  ══════════════════════════════ -->
-  <section id="eventos">
-    <div class="piano-img anim">
-      <img src="assets/Piano%20Bar.jpg" alt="Piano Bar — Todos los miércoles">
-    </div>
-    <div>
-      <span class="ev-badge anim d1">Evento semanal</span>
-      <h2 class="s-title anim d2">Piano Bar<br><em style="color:var(--gold)">los miércoles</em></h2>
-      <p class="s-text anim d3">
-        Cada miércoles transformamos el pub en una noche de piano, vino y cócteles.
-        Sesiones en vivo con una atmósfera íntima y diferente. Entrada libre.
-      </p>
-      <div class="ev-details">
-        <div class="ev-item anim d3">
-          <span class="ev-icon">📅</span>
-          <div class="ev-text"><strong>Todos los miércoles</strong>Evento semanal fijo</div>
-        </div>
-        <div class="ev-item anim d4">
-          <span class="ev-icon">🕗</span>
-          <div class="ev-text"><strong>Desde las 20:00h</strong>Sesiones de piano en vivo</div>
-        </div>
-        <div class="ev-item anim d5">
-          <span class="ev-icon">🎟️</span>
-          <div class="ev-text"><strong>Entrada libre</strong>Reservaciones disponibles</div>
-        </div>
-        <div class="ev-item anim d6">
-          <span class="ev-icon">🍷</span>
-          <div class="ev-text"><strong>Vino, cócteles y música</strong>La combinación perfecta</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ══════════════════════════════
-       INFO — HORARIOS & UBICACIÓN
-  ══════════════════════════════ -->
-  <section id="info">
-    <div class="anim">
-      <p class="s-label">Encuéntranos</p>
-      <h2 class="s-title">Horarios &amp;<br>Ubicación</h2>
-    </div>
-    <div class="info-grid">
-
-      <div class="info-block anim d1">
-        <h3>Horarios</h3>
-        <table class="hours-table">
-          <tr class="closed"><td>Lunes</td><td></td><td>Cerrado</td></tr>
-          <tr><td>Martes</td><td></td><td>16:30h – cierre</td></tr>
-          <tr><td>Miércoles</td><td></td><td>16:30h – cierre ✦ Piano Bar 20h</td></tr>
-          <tr><td>Jueves</td><td></td><td>16:30h – cierre</td></tr>
-          <tr><td>Viernes</td><td></td><td>16:30h – cierre</td></tr>
-          <tr><td>Sábado</td><td></td><td>16:30h – cierre</td></tr>
-          <tr class="closed"><td>Domingo</td><td></td><td>Cerrado</td></tr>
-        </table>
-        <div class="tags anim d2">
-          <span class="tag">Reservaciones disponibles</span>
-          <span class="tag">Parqueadero privado</span>
-          <span class="tag">Mesa de billar</span>
-          <span class="tag">Música en vivo</span>
-        </div>
-      </div>
-
-      <div class="info-block anim d3">
-        <h3>Ubicación</h3>
-        <div class="address">
-          <strong>Casa San Lucas PUB</strong>
-          <span>Hiedras Plaza</span>
-          <span>Cantón Quito, Pichincha</span>
-          <span>Ecuador</span>
-        </div>
-        <a href="https://maps.google.com/?q=Casa+San+Lucas+Pub+Hiedras+Plaza+Quito" target="_blank" rel="noopener" class="map-btn">
-          ↗&nbsp; Ver en Google Maps
-        </a>
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- ══════════════════════════════
-       FOOTER
-  ══════════════════════════════ -->
-  <footer>
-    <div class="footer-top">
-      <div class="footer-logo">
-        <img src="assets/Logo%20Casa%20San%20Lucas.jpg" alt="Casa San Lucas">
-      </div>
-      <div class="footer-socials">
-        <!-- Instagram -->
-        <a href="https://www.instagram.com/casasanlucaspub/" target="_blank" rel="noopener" class="soc-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-            <circle cx="12" cy="12" r="4"/>
-            <circle cx="17.5" cy="6.5" r=".5" fill="currentColor" stroke="none"/>
-          </svg>
-          @casasanlucaspub
-        </a>
-        <!-- TikTok -->
-        <a href="https://www.tiktok.com/@casasanlucaspubuio" target="_blank" rel="noopener" class="soc-link">
-          <svg viewBox="0 0 24 24" fill="currentColor" height="20" width="20">
-            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/>
-          </svg>
-          @casasanlucaspubuio
-        </a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2024 Casa San Lucas PUB · Quito, Ecuador</span>
-      <span>Hiedras Plaza &nbsp;·&nbsp; Martes a Sábado desde las 16:30h</span>
-    </div>
-  </footer>
-
-
-  <!-- ══════════════════════════════
-       JAVASCRIPT
-  ══════════════════════════════ -->
-  <script>
-    /* ── Navbar on scroll ── */
-    const nav = document.getElementById('nav');
-    window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.pageYOffset > 60);
-    }, { passive: true });
-
-    /* ── Hamburger menu ── */
-    const hamburger  = document.getElementById('hamburger');
-    const navLinks   = document.getElementById('nav-links');
-    hamburger.addEventListener('click', () => {
-      hamburger.classList.toggle('open');
-      navLinks.classList.toggle('open');
+  /* 5 — REVEAL ON SCROLL */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (!e.isIntersecting) return;
+      setTimeout(() => e.target.classList.add('in'), i * 80);
+      io.unobserve(e.target);
     });
-    function closeMenu() {
-      hamburger.classList.remove('open');
-      navLinks.classList.remove('open');
-    }
-
-    /* ── Video: scroll (desktop) vs autoplay (móvil) ── */
-    const video = document.getElementById('hero-video');
-    const hero  = document.getElementById('hero');
-    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || window.innerWidth < 768;
-
-    if (isMobile) {
-      /* En móvil: hero a 100vh y vídeo en autoplay loop */
-      hero.style.height = '100vh';
-      video.setAttribute('autoplay', '');
-      video.setAttribute('loop', '');
-      video.muted = true;
-      video.play().catch(() => {});
-    } else {
-      /* En escritorio: efecto scroll fotograma a fotograma */
-      video.pause();
-      video.currentTime = 0;
-      let ready = false;
-      video.addEventListener('loadedmetadata', () => { ready = true; });
-      video.addEventListener('canplay',        () => { ready = true; });
-      window.addEventListener('scroll', () => {
-        if (!ready || !video.duration) return;
-        const max  = hero.offsetHeight - window.innerHeight;
-        const frac = Math.min(Math.max(window.pageYOffset / max, 0), 1);
-        video.currentTime = frac * video.duration;
-      }, { passive: true });
-    }
-
-    /* ── Animate on scroll (IntersectionObserver) ── */
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
-    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-
-    document.querySelectorAll('.anim').forEach(el => io.observe(el));
-  </script>
-
+  }, { threshold:.1, rootMargin:'0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
 </body>
 </html>
